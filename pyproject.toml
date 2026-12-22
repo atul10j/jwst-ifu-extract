@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jwst-ifu-extract"
+version = "0.1.0"
+description = "Aperture spectra from JWST IFU cubes (MIRI MRS and NIRSpec), with PSF matching and sub-band stitching"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Atul Kumar Singh" }]
+keywords = ["astronomy", "jwst", "miri", "nirspec", "ifu", "spectroscopy"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+dependencies = [
+    "numpy",
+    "numpy<2; python_version < '3.10'",  # astropy for Python 3.9 does not support NumPy 2
+    "scipy",
+    "astropy>=5.0",
+]
+
+[project.optional-dependencies]
+example = ["matplotlib"]
+test = ["pytest", "matplotlib"]
+
+[project.scripts]
+jwst-ifu-extract = "ifu_extract:main"
+
+[project.urls]
+Repository = "https://github.com/atul10j/jwst-ifu-extract"
+Issues = "https://github.com/atul10j/jwst-ifu-extract/issues"
+
+[tool.setuptools]
+py-modules = ["ifu_extract"]

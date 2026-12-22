@@ -10,23 +10,23 @@ The script
 4. joins the sub-bands in the middle of their overlaps and writes the flux ratio in every overlap,
 5. can scale a NIRSpec spectrum to a MIRI spectrum and join the two.
 
-![Spectra of a synthetic point source](example.png)
+![Spectra of a synthetic point source](https://raw.githubusercontent.com/atul10j/jwst-ifu-extract/main/example.png)
 
 ## Install
 
 Python 3.9 or later:
 
 ```
-pip install -r requirements.txt
+pip install jwst-ifu-extract
 ```
 
 ## Use
 
 ```
-python ifu_extract.py extract ch*_s3d.fits --centre "10h00m00.0s +02d00m00s" \
+jwst-ifu-extract extract ch*_s3d.fits --centre "10h00m00.0s +02d00m00s" \
     --aperture Nucleus:0,0 --aperture Knot:0.1,-1.3 --radius 0.3 --psf 0.55 --out miri
 
-python ifu_extract.py join nirspec/Nucleus.dat miri/Nucleus.dat --out Nucleus.dat
+jwst-ifu-extract join nirspec/Nucleus.dat miri/Nucleus.dat --out Nucleus.dat
 ```
 
 `--centre` is an approximate position; the fit refines it on the cube with the shortest wavelengths (`--fixed` switches
@@ -44,7 +44,7 @@ centre = ix.find_centre(cube, SkyCoord("10h00m00.0s +02d00m00s"))
 spectrum = ix.extract(cube, centre, {"Nucleus": (0, 0)}, radius=0.3, psf_target=0.7)["Nucleus"]
 ```
 
-`python example.py` builds three synthetic cubes and extracts two spectra from them.
+In a copy of this repository, `python example.py` (needs matplotlib) builds three synthetic cubes and extracts two spectra from them.
 
 ## Notes
 
@@ -58,10 +58,16 @@ spectrum = ix.extract(cube, centre, {"Nucleus": (0, 0)}, radius=0.3, psf_target=
 ## Tests
 
 ```
-pip install pytest
+git clone https://github.com/atul10j/jwst-ifu-extract.git
+cd jwst-ifu-extract
+pip install -e ".[test]"
 pytest
 ```
 
 ## Author
 
 Atul Kumar Singh
+
+## License
+
+MIT, see `LICENSE`.
