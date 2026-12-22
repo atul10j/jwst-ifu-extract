@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these details."
+type: software
+title: "jwst-ifu-extract: Aperture spectra from JWST IFU cubes"
+version: 0.1.0
+authors:
+  - given-names: Atul Kumar
+    family-names: Singh
+    affiliation: Deen Dayal Upadhayaya Gorakhpur University
+    orcid: https://orcid.org/0000-0003-2196-5752
+abstract: "Extracts aperture spectra from JWST MIRI MRS and NIRSpec IFU cubes, with centroid fitting, optional PSF matching across wavelength, sub-pixel aperture weights and joining of sub-bands."
+keywords:
+  - astronomy
+  - JWST
+  - MIRI
+  - NIRSpec
+  - integral field spectroscopy
+license: MIT
+repository-code: https://github.com/atul10j/jwst-ifu-extract
+url: https://pypi.org/project/jwst-ifu-extract/
