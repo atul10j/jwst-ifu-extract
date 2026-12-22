@@ -6,3 +6,6 @@ __pycache__/
 example_*
 !example.py
 !example.png
+build/
+dist/
+*.egg-info/
